@@ -1,0 +1,168 @@
+import { ArrowRightIcon, PlayIcon, ZapIcon, CheckIcon } from 'lucide-react';
+import { PrimaryButton } from './Buttons';
+import { motion } from 'framer-motion';
+
+export default function Hero() {
+
+    const trustedUserImages = [
+        'https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=50',
+        'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=50',
+        'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop'
+    ];
+
+    const mainImageUrl = 'https://images.unsplash.com/photo-1676380362680-85260af12dca?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
+
+    const galleryStripImages = [
+        'https://plus.unsplash.com/premium_photo-1683842640591-210c38313e2f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8eW91dHViZXxlbnwwfHwwfHx8MA%3D%3D',
+        'https://images.unsplash.com/photo-1746608943026-e56ff017cd71?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjR8fHlvdXR1YmV8ZW58MHx8MHx8fDA%3D',
+        'https://images.unsplash.com/photo-1616469829526-7057a1427626?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjJ8fHlvdXR1YmV8ZW58MHx8MHx8fDA%3D',
+    ];
+
+    const trustedLogosText = [
+        'Startups',
+        'Amezing Thumbnail',
+        'Youtube',
+        'AI Genrates',
+        'Gemini'
+    ];
+
+    return (
+        <>
+            <section id="home" className="relative z-10">
+                <div className="max-w-6xl mx-auto px-4 min-h-screen max-md:w-screen max-md:overflow-hidden pt-32 md:pt-26 flex items-center justify-center">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                        <div className="text-left">
+                            <motion.a href="https://prebuiltui.com/tailwind-templates?ref=pixel-forge" className="inline-flex items-center gap-3 pl-3 pr-4 py-1.5 rounded-full bg-white/10 mb-6 justify-start"
+                                initial={{ y: 60, opacity: 0 }}
+                                whileInView={{ y: 0, opacity: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1 }}
+                            >
+                                <div className="flex -space-x-2">
+                                    {trustedUserImages.map((src, i) => (
+                                        <img
+                                            key={i}
+                                            src={src}
+                                            alt={`Client ${i + 1}`}
+                                            className="size-6 rounded-full border border-black/50"
+                                            width={40}
+                                            height={40}
+                                        />
+                                    ))}
+                                </div>
+                                <span className="text-xs text-gray-200/90">
+                                    Trusted by 100+ users
+                                </span>
+                            </motion.a>
+
+                            <motion.h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6 max-w-xl"
+                                initial={{ y: 60, opacity: 0 }}
+                                whileInView={{ y: 0, opacity: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1, delay: 0.1 }}
+                            >
+                               High-Impact Digital Experiences <br />
+                                <span className="bg-clip-text text-transparent bg-linear-to-r from-indigo-300 to-indigo-400">
+                                    Designed & Built by AI
+                                </span>
+                            </motion.h1>
+
+                            <motion.p className="text-gray-300 max-w-lg mb-8"
+                                initial={{ y: 60, opacity: 0 }}
+                                whileInView={{ y: 0, opacity: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1, delay: 0.2 }}
+                            >
+                                A creative digital agency helping YouTubers, startups, and brands grow through scroll-stopping thumbnails, smart design, and data-driven strategy.
+                            </motion.p>
+
+                            <motion.div className="flex flex-col sm:flex-row items-center gap-4 mb-8"
+                                initial={{ y: 60, opacity: 0 }}
+                                whileInView={{ y: 0, opacity: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1, delay: 0.3 }}
+                            >
+                                <a href="/" className="w-full sm:w-auto">
+                                    <PrimaryButton className="max-sm:w-full py-3 px-7">
+                                        Start your project
+                                        <ArrowRightIcon className="size-4" />
+                                    </PrimaryButton>
+                                </a>
+                            </motion.div>
+
+                          
+                        </div>
+
+                        {/* Right: modern mockup card */}
+                        <motion.div className="mx-auto w-full max-w-lg"
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1, delay: 0.5 }}
+                        >
+                            <motion.div className="rounded-3xl overflow-hidden border border-white/6 shadow-2xl bg-linear-to-b from-black/50 to-transparent">
+                                <div className="relative aspect-16/10 bg-gray-900">
+                                    <img
+                                        loading='lazy'
+                                        src={mainImageUrl}
+                                        alt="agency-work-preview"
+                                        className="w-full h-full object-cover object-center"
+                                    />
+
+                                    <div className="absolute left-4 top-4 px-3 py-1 rounded-full bg-black/15 backdrop-blur-sm text-xs">
+                                        Youtube • Thumbnail • Growth
+                                    </div>
+
+                                    
+                                </div>
+                            </motion.div>
+
+                            <div className="mt-4 flex gap-3 items-center justify-start">
+                                {galleryStripImages.map((src, i) => (
+                                    <motion.div
+                                        key={i}
+                                        initial={{ y: 20, opacity: 0 }}
+                                        whileInView={{ y: 0, opacity: 1 }}
+                                        viewport={{ once: true }}
+                                        transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1, delay: 0.1 + i * 0.1 }}
+                                        className="w-14 h-10 rounded-lg overflow-hidden border border-white/6"
+                                    >
+                                        <img
+                                            src={src}
+                                            alt="project-thumbnail"
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </motion.div>
+                                ))}
+                                
+                            </div>
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            {/* LOGO MARQUEE */}
+            <motion.section className="border-y border-white/6 bg-white/1 max-md:mt-10"
+                initial={{ y: 60, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1 }}
+            >
+                <div className="max-w-6xl mx-auto px-6">
+                    <div className="w-full overflow-hidden py-6">
+                        <div className="flex gap-14 items-center justify-center animate-marquee whitespace-nowrap">
+                            {trustedLogosText.concat(trustedLogosText).map((logo, i) => (
+                                <span
+                                    key={i}
+                                    className="mx-6 text-sm md:text-base font-semibold text-gray-400 hover:text-gray-300 tracking-wide transition-colors"
+                                >
+                                    {logo}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </motion.section>
+        </>
+    );
+};
