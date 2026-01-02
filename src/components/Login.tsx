@@ -1,7 +1,6 @@
 import { useState } from "react"
-import { useForm,} from "react-hook-form"
+import { useForm } from "react-hook-form"
 import SoftBackdrop from "./SoftBackdrop"
-
 
 type FormValues = {
   name?: string
@@ -17,97 +16,127 @@ const Login = () => {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<FormValues>()
+  } = useForm<FormValues>({
+    shouldUnregister: true,
+  })
 
-    const onSubmit = (data: FormValues) => {}
+  const onSubmit = (data: FormValues) => {
+    console.log("FORM DATA:", data)
+    console.log(state)
+  }
 
   return (
-    
     <div className="min-h-screen flex items-center justify-center px-4">
-        <SoftBackdrop/>
-         <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="sm:w-[350px] w-full text-center  border-gray-300/60 rounded-2xl b py-6 "
-    >
-      <h1 className="text-gray-100 text-3xl mt-10 font-medium">
-        {state === "login" ? "Login" : "Sign up"}
-      </h1>
+      <SoftBackdrop />
 
-      <p className="text-gray-500 text-sm mt-2">
-        Please sign in to continue
-      </p>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="sm:w-[350px] w-full text-center  rounded-2xl py-6 "
+      >
+        <h1 className="text-gray-100 text-3xl mt-6 font-medium">
+          {state === "login" ? "Login" : "Sign up"}
+        </h1>
 
-      {state !== "login" && (
-        <div className="flex items-center mt-6 w-full  border border-gray-300/80 h-12 rounded-full overflow-hidden pl-6 gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="8" r="5" />
-            <path d="M20 21a8 8 0 0 0-16 0" />
-          </svg>
+        <p className="text-gray-500 text-sm mt-2">
+          Please sign in to continue
+        </p>
 
-          <input
-            type="text"
-            placeholder="Name"
-            className="border-none outline-none ring-0 w-full"
-            {...register("name", { required: state === "register" })}
-          />
+        {/* NAME (REGISTER ONLY) */}
+        {state === "register" && (
+          <div className="mt-6">
+            <div className="flex items-center w-full border border-gray-300/80 h-12 rounded-full overflow-hidden pl-6 gap-2">
+              <input
+                type="text"
+                placeholder="Name"
+                className="border-none outline-none ring-0 w-full bg-transparent text-white"
+                {...register("name", { required: "Name is required" })}
+              />
+            </div>
+            {errors.name && (
+              <p className="text-red-500 text-xs mt-1 text-left">
+                {errors.name.message}
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* EMAIL */}
+        <div className="mt-4">
+          <div className="flex items-center w-full border border-gray-300/80 h-12 rounded-full overflow-hidden pl-6 gap-2">
+            <input
+              type="email"
+              placeholder="Email"
+              className="border-none outline-none ring-0 w-full bg-transparent text-white"
+              {...register("email", {
+                required: "Email is required",
+              })}
+            />
+          </div>
+          {errors.email && (
+            <p className="text-red-500 text-xs mt-1 text-left">
+              {errors.email.message}
+            </p>
+          )}
         </div>
-      )}
 
-      <div className="flex items-center w-full mt-4  border border-gray-300/80 h-12 rounded-full overflow-hidden pl-6 gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-          <rect x="2" y="4" width="20" height="16" rx="2" />
-        </svg>
+        {/* PASSWORD */}
+        <div className="mt-4">
+          <div className="flex items-center w-full border border-gray-300/80 h-12 rounded-full overflow-hidden pl-6 gap-2">
+            <input
+              type="password"
+              placeholder="Password"
+              className="border-none outline-none ring-0 w-full bg-transparent text-white"
+              {...register("password", {
+                required: "Password is required",
+                minLength: {
+                  value: 6,
+                  message: "Password must be at least 6 characters",
+                },
+              })}
+            />
+          </div>
+          {errors.password && (
+            <p className="text-red-500 text-xs mt-1 text-left">
+              {errors.password.message}
+            </p>
+          )}
+        </div>
 
-        <input
-          type="email"
-          placeholder="Email id"
-          className="border-none outline-none ring-0 w-full"
-          {...register("email", { required: true })}
-        />
-      </div>
+        {/* RESET */}
+        <div className="mt-4 text-left">
+          <button
+            type="button"
+            onClick={() => reset()}
+            className="text-sm text-indigo-500"
+          >
+            Forgot password?
+          </button>
+        </div>
 
-      <div className="flex items-center mt-4 w-full  border border-gray-300/80 h-12 rounded-full overflow-hidden pl-6 gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </svg>
-
-        <input
-          type="password"
-          placeholder="Password"
-          className="border-none outline-none ring-0 w-full"
-          {...register("password", { required: true, minLength: 6 })}
-        />
-      </div>
-
-      <div className="mt-4 text-left text-indigo-500">
-        <button type="reset" onClick={() => reset()} className="text-sm">
-          Forget password?
+        {/* SUBMIT */}
+        <button
+          type="submit"
+          className="mt-4 w-full h-11 rounded-full text-white bg-indigo-500 hover:opacity-90 transition-opacity"
+        >
+          {state === "login" ? "Login" : "Sign up"}
         </button>
-      </div>
 
-      <button
-        type="submit"
-        className="mt-2 w-full h-11 rounded-full text-white bg-indigo-500 hover:opacity-90 transition-opacity"
-      >
-        {state === "login" ? "Login" : "Sign up"}
-      </button>
-
-      <p
-        onClick={() =>
-          setState((prev) => (prev === "login" ? "register" : "login"))
-        }
-        className="text-gray-500 text-sm mt-3 mb-11 cursor-pointer"
-      >
-        {state === "login"
-          ? "Don't have an account?"
-          : "Already have an account?"}{" "}
-        <span className="text-indigo-500 hover:underline">
-          click here
-        </span>
-      </p>
-    </form>
+        {/* TOGGLE */}
+        <p
+          onClick={() => {
+            reset()
+            setState(prev => (prev === "login" ? "register" : "login"))
+          }}
+          className="text-gray-500 text-sm mt-4 mb-8 cursor-pointer"
+        >
+          {state === "login"
+            ? "Don't have an account?"
+            : "Already have an account?"}{" "}
+          <span className="text-indigo-500 hover:underline">
+            Click here
+          </span>
+        </p>
+      </form>
     </div>
   )
 }

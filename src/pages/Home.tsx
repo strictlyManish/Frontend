@@ -3,7 +3,6 @@ import Features from "../components/Features";
 import Pricing from "../components/Pricing";
 import Faq from "../components/Faq";
 import CTA from "../components/CTA";
-import Login from "../components/Login";
 
 export default function Home() {
     return (
@@ -11,7 +10,6 @@ export default function Home() {
             <Hero />
             <Features />
             <Pricing />
-            <Login/>
             <Faq />
             <CTA />
         </>

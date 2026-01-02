@@ -23,7 +23,7 @@ export default function CTA() {
                             viewport={{ once: true }}
                             transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1, delay: 0.2 }}
                         >
-                            Our agency partners with businesses to design, build, and scale high-impact digital products
+                            We help YouTubers and creators design eye-catching thumbnails that turn views into clicks.
                         </motion.p>
                         <motion.div
                             initial={{ y: 60, opacity: 0 }}
